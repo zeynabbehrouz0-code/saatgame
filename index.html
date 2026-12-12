@@ -3,88 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>بازی ساعت‌خوانی | کلاس دوم</title>
+  <title>ماجراجویی ساعت‌ها</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --ink: #25304a;
+      --blue: #4263eb;
+      --pink: #ff6b9a;
+      --yellow: #ffd166;
+      --green: #22a879;
+      --paper: #ffffff;
     }
+
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      min-height: 100vh;
       padding: 20px;
-      background: #eef6ff;
-      color: #26344a;
+      color: var(--ink);
       font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, #ffe1eb 0 8%, transparent 8.5%),
+        radial-gradient(circle at 90% 20%, #fff0b3 0 9%, transparent 9.5%),
+        linear-gradient(135deg, #c9f2ff, #e6dcff 55%, #ffe3ef);
     }
 
     main {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 26px;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 8px 28px #23456b20;
+      border: 4px solid #fff;
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 16px 45px #34456b25;
     }
 
     h1 {
-      margin-top: 0;
-      color: #3157a4;
+      margin: 0;
+      color: #6941c6;
+      font-size: clamp(27px, 5vw, 42px);
       text-align: center;
     }
 
-    .intro {
-      line-height: 2;
+    .subtitle {
+      margin: 10px auto 20px;
+      max-width: 650px;
+      color: #53617a;
+      font-size: 18px;
+      line-height: 1.9;
       text-align: center;
     }
 
-    .name-box {
-      max-width: 440px;
+    .name-panel {
+      max-width: 520px;
       margin: 22px auto;
+      padding: 18px;
+      border: 2px solid #d9ccff;
+      border-radius: 18px;
+      background: #f7f3ff;
     }
 
-    label {
+    .name-panel label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
       font-weight: bold;
     }
 
     input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 13px;
+      border: 2px solid #c9d3e8;
+      border-radius: 12px;
+      color: var(--ink);
       font: inherit;
+      background: #fff;
     }
 
-    #studentName {
-      width: 100%;
+    input:focus {
+      border-color: var(--blue);
+      outline: 3px solid #4263eb30;
+    }
+
+    .error {
+      min-height: 24px;
       margin-top: 8px;
-      padding: 12px;
-      border: 2px solid #d6e1f2;
-      border-radius: 10px;
+      color: #c22b52;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 14px;
+      color: #fff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #00000018;
+      transition: transform .15s, filter .15s;
+    }
+
+    button:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    button:active { transform: translateY(1px); }
+
+    #startButton, #checkButton { background: var(--blue); }
+    #newButton { background: #e65a9b; }
+
+    .lesson {
+      margin: 22px 0;
+      padding: 15px;
+      border-radius: 16px;
+      background: #fff7dc;
+      color: #654c12;
+      font-size: 17px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    .student-title {
+      margin: 20px 0 8px;
+      color: #6941c6;
+      font-size: 22px;
+      text-align: center;
     }
 
     .clocks {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 18px;
     }
 
     .card {
+      overflow: hidden;
       padding: 16px;
+      border: 2px solid #e4e9f5;
+      border-radius: 20px;
+      background: linear-gradient(150deg, #fff, #f8fbff);
       text-align: center;
-      background: #f8fbff;
-      border: 2px solid #e2eaf7;
-      border-radius: 16px;
+      box-shadow: 0 5px 14px #34456b12;
     }
 
-    .card h2 {
+    .card:nth-child(4n+1) { border-top: 6px solid #ff729f; }
+    .card:nth-child(4n+2) { border-top: 6px solid #6c8cff; }
+    .card:nth-child(4n+3) { border-top: 6px solid #24b891; }
+    .card:nth-child(4n)   { border-top: 6px solid #ffbd3e; }
+
+    .card h3 {
       margin: 0 0 8px;
       font-size: 18px;
     }
 
     canvas {
       display: block;
-      width: 200px;
-      height: 200px;
+      width: 190px;
+      height: 190px;
       max-width: 100%;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
     .answers {
@@ -94,228 +187,204 @@
       text-align: right;
     }
 
-    .answers label {
-      font-size: 14px;
-    }
-
-    .answers input {
-      display: block;
-      width: 100%;
-      margin-top: 6px;
-      padding: 9px;
-      border: 2px solid #d6e1f2;
-      border-radius: 9px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    button {
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 12px;
-      background: #3157a4;
-      color: white;
-      font: inherit;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #244586;
-    }
-
-    button:focus-visible,
-    input:focus-visible {
-      outline: 3px solid #91b5ff;
-      outline-offset: 2px;
-    }
+    .answers label { font-size: 14px; font-weight: bold; }
+    .answers input { margin-top: 6px; text-align: center; }
 
     #result {
       margin-top: 22px;
-      padding: 16px;
-      border-radius: 12px;
+      padding: 18px;
+      border-radius: 16px;
       line-height: 2;
       white-space: pre-line;
     }
 
     #result.good {
-      background: #e9f9ee;
-      border: 1px solid #9bd5aa;
+      border: 2px solid #8bd6ae;
+      background: #eafff1;
     }
 
-    #result.needs-work {
-      background: #fff8e6;
-      border: 1px solid #f1d37a;
+    #result.try-again {
+      border: 2px solid #ffd166;
+      background: #fff9e7;
     }
 
-    .hidden {
-      display: none;
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 10px;
-      }
-
-      main {
-        padding: 18px 14px;
-      }
+    @media (max-width: 540px) {
+      body { padding: 10px; }
+      main { padding: 18px 13px; }
+      .subtitle { font-size: 16px; }
     }
   </style>
 </head>
 
 <body>
   <main>
-    <h1>🕒 بازی ساعت‌خوانی</h1>
-
-    <p class="intro">
-      به عقربه‌ها نگاه کن و ساعت را بنویس.
-      یادت باشد عقربهٔ دقیقه‌شمار از عدد ۱۲ شروع می‌کند و
-      هر عدد یعنی ۵ دقیقه!
+    <h1>🌈 ماجراجویی ساعت‌ها 🕒</h1>
+    <p class="subtitle">
+      کارآگاه ساعت، آماده‌ای؟ عقربه‌ها را بخوان و جواب‌ها را بنویس!
     </p>
 
-    <div class="name-box">
-      <label for="studentName">نام و نام خانوادگی:</label>
-      <input
-        id="studentName"
-        type="text"
-        autocomplete="name"
-        placeholder="نامت را اینجا بنویس"
-      >
-    </div>
+    <section id="entry">
+      <div class="name-panel">
+        <label for="studentName">✏️ اول اسمت را بنویس:</label>
+        <input id="studentName" type="text" maxlength="40"
+               placeholder="نام و نام خانوادگی">
+        <div id="nameError" class="error" aria-live="polite"></div>
+        <div class="buttons">
+          <button id="startButton" type="button">شروع بازی 🚀</button>
+        </div>
+      </div>
 
-    <section id="clocks" class="clocks" aria-label="ساعت‌های تمرین"></section>
+      <div class="lesson">
+        ⭐ نکتهٔ طلایی: از عدد ۱۲ شروع کن و دقیقه‌ها را پنج‌تا پنج‌تا بشمار:
+        ۵، ۱۰، ۱۵، ۲۰... عقربهٔ کوتاه ساعت را نشان می‌دهد.
+      </div>
+    </section>
 
-    <div class="buttons">
-      <button id="checkButton" type="button">بررسی جواب‌ها</button>
-      <button id="newGameButton" type="button">ساعت‌های تازه</button>
-    </div>
+    <section id="game" class="hidden">
+      <h2 id="studentTitle" class="student-title"></h2>
 
-    <div id="result" class="hidden" aria-live="polite"></div>
+      <div class="lesson">
+        دقیقه‌شمار همان عقربهٔ بلند است. هر عددی که جلو می‌رود،
+        ۵ دقیقه به ما می‌گوید. با حوصله بشمار! 💪
+      </div>
+
+      <section id="clocks" class="clocks" aria-label="ساعت‌های بازی"></section>
+
+      <div class="buttons">
+        <button id="checkButton" type="button">بررسی جواب‌ها ✨</button>
+        <button id="newButton" type="button">۱۰ ساعت تازه 🎲</button>
+      </div>
+
+      <div id="result" class="hidden" aria-live="polite"></div>
+    </section>
   </main>
 
   <script>
-    const clocksContainer = document.getElementById("clocks");
+    const entry = document.getElementById("entry");
+    const game = document.getElementById("game");
+    const nameInput = document.getElementById("studentName");
+    const nameError = document.getElementById("nameError");
+    const clocksBox = document.getElementById("clocks");
     const resultBox = document.getElementById("result");
 
-    function createQuestions() {
-      const allTimes = [];
+    let questions = [];
 
-      // ساعت‌ها از ۱ تا ۱۲ و دقیقه‌ها از ۰۰ تا ۵۵، پنج‌تا پنج‌تا
+    function startGame() {
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameError.textContent = "بازی برای بازیکن‌های اسم‌دار است 😊 اسمت را بنویس!";
+        nameInput.focus();
+        return;
+      }
+
+      nameError.textContent = "";
+      document.getElementById("studentTitle").textContent =
+        `آفرین ${name} عزیز! نوبت توست 🌟`;
+
+      entry.classList.add("hidden");
+      game.classList.remove("hidden");
+      renderGame();
+    }
+
+    function makeQuestions() {
+      const all = [];
+
       for (let hour = 1; hour <= 12; hour++) {
         for (let minute = 0; minute < 60; minute += 5) {
-          allTimes.push({ hour, minute });
+          all.push({ hour, minute });
         }
       }
 
-      // به‌هم‌زدن ترتیب ساعت‌ها
-      for (let i = allTimes.length - 1; i > 0; i--) {
+      for (let i = all.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [allTimes[i], allTimes[j]] = [allTimes[j], allTimes[i]];
+        [all[i], all[j]] = [all[j], all[i]];
       }
 
-      return allTimes.slice(0, 10);
+      return all.slice(0, 10);
     }
 
     function drawClock(canvas, hour, minute) {
       const ctx = canvas.getContext("2d");
-      const center = 100;
+      const cx = 100;
+      const cy = 100;
       const radius = 84;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, 200, 200);
 
-      // صفحهٔ ساعت
       ctx.beginPath();
-      ctx.arc(center, center, radius, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.lineWidth = 4;
-      ctx.strokeStyle = "#3157a4";
+      ctx.strokeStyle = "#536fe8";
       ctx.stroke();
 
-      // عددهای ساعت
-      ctx.fillStyle = "#26344a";
+      ctx.fillStyle = "#27314a";
       ctx.font = "bold 17px Tahoma, Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      for (let number = 1; number <= 12; number++) {
-        const angle = (number * Math.PI / 6) - Math.PI / 2;
-        const x = center + Math.cos(angle) * 66;
-        const y = center + Math.sin(angle) * 66;
-        ctx.fillText(String(number), x, y);
+      for (let n = 1; n <= 12; n++) {
+        const angle = n * Math.PI / 6 - Math.PI / 2;
+        const x = cx + Math.cos(angle) * 62;
+        const y = cy + Math.sin(angle) * 62;
+        ctx.fillText(String(n), x, y);
       }
 
-      // عقربهٔ دقیقه‌شمار
-      const minuteAngle = (minute / 60) * Math.PI * 2 - Math.PI / 2;
-      ctx.beginPath();
-      ctx.moveTo(center, center);
-      ctx.lineTo(
-        center + Math.cos(minuteAngle) * 57,
-        center + Math.sin(minuteAngle) * 57
-      );
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "#e45757";
-      ctx.lineCap = "round";
-      ctx.stroke();
+      // عقربهٔ بلند؛ موقعیت آن با دقیقه عوض می‌شود
+      const minuteAngle = minute * Math.PI / 30 - Math.PI / 2;
 
-      // عقربهٔ ساعت‌شمار؛ با گذشت دقیقه کمی جلو می‌رود
+      // عقربهٔ کوتاه کمی جلو می‌رود و دقیقه را هم در نظر می‌گیرد
       const hourAngle =
         ((hour % 12) + minute / 60) * Math.PI / 6 - Math.PI / 2;
 
-      ctx.beginPath();
-      ctx.moveTo(center, center);
-      ctx.lineTo(
-        center + Math.cos(hourAngle) * 38,
-        center + Math.sin(hourAngle) * 38
-      );
-      ctx.lineWidth = 7;
-      ctx.strokeStyle = "#3157a4";
       ctx.lineCap = "round";
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(minuteAngle) * 56,
+                 cy + Math.sin(minuteAngle) * 56);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#ff5b75";
       ctx.stroke();
 
-      // مرکز عقربه‌ها
       ctx.beginPath();
-      ctx.arc(center, center, 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#26344a";
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(hourAngle) * 38,
+                 cy + Math.sin(hourAngle) * 38);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = "#4263eb";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffb82e";
       ctx.fill();
     }
 
-    function makeAnswerInput(labelText, index, type) {
+    function makeInput(labelText, questionIndex, kind) {
       const label = document.createElement("label");
       label.textContent = labelText;
 
       const input = document.createElement("input");
       input.type = "number";
       input.inputMode = "numeric";
-      input.min = type === "hour" ? "1" : "0";
-      input.max = type === "hour" ? "12" : "55";
-      input.placeholder = type === "hour" ? "مثلاً ۵" : "مثلاً ۱۵";
-      input.setAttribute(
-        "aria-label",
-        `${labelText}، ساعت شماره ${index + 1}`
-      );
-
-      if (type === "minute") {
-        input.step = "5";
-      }
+      input.min = kind === "hour" ? "1" : "0";
+      input.max = kind === "hour" ? "12" : "55";
+      input.step = kind === "hour" ? "1" : "5";
+      input.placeholder = kind === "hour" ? "۱ تا ۱۲" : "۰ تا ۵۵";
+      input.setAttribute("aria-label", `${labelText}، ساعت شماره ${questionIndex + 1}`);
 
       label.appendChild(input);
       return label;
     }
 
     function renderGame() {
-      clocksContainer.replaceChildren();
+      questions = makeQuestions();
+      clocksBox.replaceChildren();
       resultBox.className = "hidden";
       resultBox.textContent = "";
-
-      const questions = createQuestions();
 
       questions.forEach((question, index) => {
         const card = document.createElement("article");
@@ -323,82 +392,98 @@
         card.dataset.hour = question.hour;
         card.dataset.minute = question.minute;
 
-        const title = document.createElement("h2");
-        title.textContent = `ساعت شماره ${index + 1}`;
+        const title = document.createElement("h3");
+        title.textContent = `🧩 ساعت شماره ${index + 1}`;
 
         const canvas = document.createElement("canvas");
         canvas.width = 200;
         canvas.height = 200;
         canvas.setAttribute("role", "img");
-        canvas.setAttribute(
-          "aria-label",
-          `ساعت شماره ${index + 1} با عقربه‌های ساعت و دقیقه`
-        );
+        canvas.setAttribute("aria-label", `صفحهٔ ساعت شماره ${index + 1}`);
 
         const answers = document.createElement("div");
         answers.className = "answers";
         answers.append(
-          makeAnswerInput("ساعت", index, "hour"),
-          makeAnswerInput("دقیقه", index, "minute")
+          makeInput("ساعت", index, "hour"),
+          makeInput("دقیقه", index, "minute")
         );
 
         card.append(title, canvas, answers);
-        clocksContainer.appendChild(card);
+        clocksBox.appendChild(card);
         drawClock(canvas, question.hour, question.minute);
       });
     }
 
-    function toEnglishDigits(value) {
+    function englishDigits(value) {
       return String(value)
-        .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-        .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+        .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+        .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+    }
+
+    function formatTime(hour, minute) {
+      const minutes = String(minute).padStart(2, "0");
+      return `${String(hour)}:${minutes}`;
     }
 
     function checkAnswers() {
-      const name = document.getElementById("studentName").value.trim();
-      const cards = [...clocksContainer.querySelectorAll(".card")];
-      let correct = 0;
-      const feedback = [];
+      let score = 0;
+      const messages = [];
+      const cards = [...clocksBox.querySelectorAll(".card")];
 
       cards.forEach((card, index) => {
         const inputs = card.querySelectorAll("input");
-        const hourAnswer = toEnglishDigits(inputs[0].value.trim());
-        const minuteAnswer = toEnglishDigits(inputs[1].value.trim());
+        const enteredHour = englishDigits(inputs[0].value.trim());
+        const enteredMinute = englishDigits(inputs[1].value.trim());
+        const rightHour = Number(card.dataset.hour);
+        const rightMinute = Number(card.dataset.minute);
 
-        const isCorrect =
-          hourAnswer !== "" &&
-          minuteAnswer !== "" &&
-          Number(hourAnswer) === Number(card.dataset.hour) &&
-          Number(minuteAnswer) === Number(card.dataset.minute);
+        const correct =
+          enteredHour !== "" &&
+          enteredMinute !== "" &&
+          Number(enteredHour) === rightHour &&
+          Number(enteredMinute) === rightMinute;
 
-        if (isCorrect) {
-          correct++;
-          feedback.push(`✅ ساعت شماره ${index + 1}: آفرین، درست نوشتی!`);
+        if (correct) {
+          score++;
+          messages.push(`✅ شمارهٔ ${index + 1}: آفرین! خیلی خوب ساعت را خواندی.`);
         } else {
-          feedback.push(
-            `💛 ساعت شماره ${index + 1}: عزیزم، یادت می‌آید دقیقه‌ها پنج‌تا پنج‌تا جلو می‌رفتند؟ از عدد ۱۲ شروع کن و عقربهٔ بلند را بشمار.`
+          const correctTime = formatTime(rightHour, rightMinute);
+          const minuteCount = rightMinute / 5;
+
+          let countingHint;
+          if (rightMinute === 0) {
+            countingHint =
+              "عقربهٔ بلند روی ۱۲ است؛ پس دقیقه صفر است. عقربهٔ کوتاه را نگاه کن تا ساعت را پیدا کنی.";
+          } else {
+            countingHint =
+              `از ۱۲ شروع کن و با عقربهٔ بلند بشمار: ` +
+              Array.from({ length: minuteCount }, (_, i) => (i + 1) * 5).join("، ") +
+              ` دقیقه.`;
+          }
+
+          messages.push(
+            `💛 شمارهٔ ${index + 1}: اشکالی ندارد، تمرین یعنی یادگرفتن! ` +
+            `${countingHint} جواب این ساعت ${correctTime} است.`
           );
         }
       });
 
-      const greeting = name ? `${name} عزیز، ` : "";
-      resultBox.textContent =
-        `${greeting}${correct} جواب از ۱۰ جواب درست است.\n\n` +
-        feedback.join("\n");
+      const name = nameInput.value.trim();
+      const opening = score === 10
+        ? `🎉 فوق‌العاده ${name} عزیز! همهٔ ساعت‌ها را درست خواندی!`
+        : `🌟 ${name} عزیز، ${score} جواب از ۱۰ تا درست است. هر اشتباه یک فرصت تازه برای یادگیری است!`;
 
-      resultBox.className = correct === 10 ? "good" : "needs-work";
+      resultBox.textContent = opening + "\n\n" + messages.join("\n");
+      resultBox.className = score === 10 ? "good" : "try-again";
       resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    document
-      .getElementById("checkButton")
-      .addEventListener("click", checkAnswers);
-
-    document
-      .getElementById("newGameButton")
-      .addEventListener("click", renderGame);
-
-    renderGame();
+    document.getElementById("startButton").addEventListener("click", startGame);
+    nameInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") startGame();
+    });
+    document.getElementById("checkButton").addEventListener("click", checkAnswers);
+    document.getElementById("newButton").addEventListener("click", renderGame);
   </script>
 </body>
 </html>
